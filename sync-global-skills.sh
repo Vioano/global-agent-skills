@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────
-# sync-global-skills.sh — 将 ~/.codex/skills 和 ~/.agents/skills
-#                         同步到 Vioano/global-agent-skills 仓库
+# sync-global-skills.sh — 将全局 agent skills 同步到
+#                         Vioano/global-agent-skills 仓库
 #
 # 用法:
 #   sync-global-skills.sh                    # 同步 + commit + push
@@ -18,6 +18,7 @@ set -euo pipefail
 SYNC_ENTRIES=(
   "$HOME/.codex/skills|.codex/skills"
   "$HOME/.agents/skills|.agents/skills"
+  "$HOME/.claude/skills|.claude/skills"
 )
 
 # ── rsync 排除规则 ────────────────────────────────────────
@@ -31,7 +32,8 @@ RSYNC_EXCLUDE=(
 )
 
 # ── 路径配置 ──────────────────────────────────────────────
-TARGET_REPO="/Volumes/bocchi/global-agent-skills"
+# 脚本自身就在仓库根目录里，自动定位
+TARGET_REPO="$(cd "$(dirname "$0")" && pwd)"
 
 # ── 参数解析 ──────────────────────────────────────────────
 DRY_RUN=false
@@ -47,8 +49,7 @@ done
 
 # ── 检查 ─────────────────────────────────────────────────
 if [[ ! -d "$TARGET_REPO/.git" ]]; then
-  echo "❌ 目标仓库不存在: $TARGET_REPO"
-  echo "   请先 clone: git clone git@github-vioano:Vioano/global-agent-skills.git $TARGET_REPO"
+  echo "❌ 脚本所在目录不是 git 仓库: $TARGET_REPO"
   exit 1
 fi
 
