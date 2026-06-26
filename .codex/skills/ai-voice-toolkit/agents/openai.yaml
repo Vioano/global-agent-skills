@@ -1,0 +1,7 @@
+interface:
+  display_name: "AI Voice Toolkit"
+  short_description: "Route local ASR, subtitles, TTS, and voice conversion"
+  default_prompt: "Use $ai-voice-toolkit to choose and run the right local audio workflow."
+
+policy:
+  allow_implicit_invocation: true

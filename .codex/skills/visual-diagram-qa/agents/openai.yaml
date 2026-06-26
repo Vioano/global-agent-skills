@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Diagram QA"
+  short_description: "Strict visual QA for diagrams and graphical layouts"
+  default_prompt: "Use $visual-diagram-qa to create, polish, and score a visual diagram with crop-level, whole-page, and optional subagent QA before delivery."

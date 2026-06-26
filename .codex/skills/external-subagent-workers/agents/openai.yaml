@@ -1,0 +1,7 @@
+interface:
+  display_name: "External Subagent Workers"
+  short_description: "Delegate work to Qoder/Pi CLI workers"
+  default_prompt: "Use $external-subagent-workers to delegate this task to an external Qoder or Pi worker, monitor it, resume if needed, verify results, and summarize back."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Voice Conversion"
+  short_description: "High-quality local recording voice replacement with Seed-VC"
+  default_prompt: "Use $voice-conversion to replace the timbre of a source recording while preserving speech content and timing."
